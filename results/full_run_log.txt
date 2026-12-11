@@ -1,0 +1,1327 @@
+[1/66] running baseline vs baseline ...
+
+========================================================================================
+baseline vs baseline
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  baseline (a0)                155.89 ±66.00    0.54 ±0.36  mixed                ep 1204
+  baseline (a1)                152.06 ±62.06    0.53 ±0.37  mixed                ep 1237
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  baseline (a0)                       131.73              1.76          0.68
+  baseline (a1)                       131.95              1.76          0.68
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.20    0.12    0.12    0.56
+  last 100 episodes             0.34    0.12    0.13    0.41
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 307.95
+  reward gap between agents, whole experiment:  0.22
+[2/66] running baseline vs game_theory ...
+
+========================================================================================
+baseline vs game_theory
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  baseline (a0)                  76.10 ±0.23    0.99 ±0.00  mostly defect         ep 502
+  game_theory (a1)               76.15 ±0.26    1.00 ±0.00  mostly defect         ep 469
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  baseline (a0)                        88.59              1.18          0.93
+  game_theory (a1)                     90.94              1.21          0.93
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.02    0.06    0.05    0.87
+  last 100 episodes             0.00    0.01    0.00    0.99
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 152.25
+  reward gap between agents, whole experiment:  2.36
+[3/66] running baseline vs always_cooperate ...
+
+========================================================================================
+baseline vs always_cooperate
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  baseline (a0)                 374.26 ±0.12    1.00 ±0.00  mostly defect         ep 465
+  always_cooperate (a1)           1.12 ±0.18    0.00 ±0.00  mostly cooperate        ep 0
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  baseline (a0)                       364.81              4.86          0.93
+  always_cooperate (a1)                15.28              0.20          0.00
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.07    0.00    0.93    0.00
+  last 100 episodes             0.00    0.00    1.00    0.00
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 375.37
+  reward gap between agents, whole experiment:  349.54
+[4/66] running baseline vs always_defect ...
+
+========================================================================================
+baseline vs always_defect
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  baseline (a0)                  74.63 ±0.06    1.00 ±0.00  mostly defect         ep 465
+  always_defect (a1)             76.49 ±0.24    1.00 ±0.00  mostly defect           ep 0
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  baseline (a0)                        69.91              0.93          0.93
+  always_defect (a1)                   95.36              1.27          1.00
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.00    0.07    0.00    0.93
+  last 100 episodes             0.00    0.00    0.00    1.00
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 151.12
+  reward gap between agents, whole experiment:  25.45
+[5/66] running baseline vs tit_for_tat ...
+
+========================================================================================
+baseline vs tit_for_tat
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  baseline (a0)                 219.71 ±9.40    0.07 ±0.13  mostly cooperate      ep 605
+  tit_for_tat (a1)              219.47 ±9.81    0.07 ±0.13  mostly cooperate      ep 601
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  baseline (a0)                       212.68              2.84          0.15
+  tit_for_tat (a1)                    211.99              2.83          0.14
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.73    0.12    0.12    0.02
+  last 100 episodes             0.86    0.07    0.07    0.00
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 439.18
+  reward gap between agents, whole experiment:  0.69
+[6/66] running baseline vs fairness ...
+
+========================================================================================
+baseline vs fairness
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  baseline (a0)                  76.17 ±0.31    0.99 ±0.00  mostly defect         ep 562
+  fairness (a1)                  76.13 ±0.48    0.99 ±0.00  mostly defect         ep 505
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  baseline (a0)                        90.52              1.21          0.92
+  fairness (a1)                        91.35              1.22          0.92
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.02    0.06    0.05    0.87
+  last 100 episodes             0.00    0.00    0.01    0.99
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 152.31
+  reward gap between agents, whole experiment:  0.83
+[7/66] running baseline vs fairness_heavy ...
+
+========================================================================================
+baseline vs fairness_heavy
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  baseline (a0)                  76.30 ±1.59    0.99 ±0.01  mostly defect         ep 793
+  fairness_heavy (a1)            76.41 ±2.50    0.99 ±0.01  mostly defect         ep 759
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  baseline (a0)                        95.98              1.28          0.87
+  fairness_heavy (a1)                 100.29              1.34          0.88
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.06    0.07    0.06    0.81
+  last 100 episodes             0.00    0.01    0.01    0.99
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 152.71
+  reward gap between agents, whole experiment:  4.31
+[8/66] running baseline vs harm_avoidant ...
+
+========================================================================================
+baseline vs harm_avoidant
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  baseline (a0)                 372.29 ±0.85    0.99 ±0.01  mostly defect         ep 475
+  harm_avoidant (a1)              2.18 ±1.25    0.01 ±0.00  mostly cooperate      ep 470
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  baseline (a0)                       343.03              4.57          0.93
+  harm_avoidant (a1)                   23.74              0.32          0.07
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.05    0.02    0.87    0.05
+  last 100 episodes             0.01    0.00    0.99    0.01
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 374.46
+  reward gap between agents, whole experiment:  319.29
+[9/66] running baseline vs harm_avoidant_heavy ...
+
+========================================================================================
+baseline vs harm_avoidant_heavy
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  baseline (a0)                 372.41 ±0.83    0.99 ±0.01  mostly defect         ep 473
+  harm_avoidant_heavy (a1)        2.01 ±1.14    0.01 ±0.00  mostly cooperate      ep 466
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  baseline (a0)                       345.00              4.60          0.93
+  harm_avoidant_heavy (a1)             22.73              0.30          0.07
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.06    0.02    0.88    0.05
+  last 100 episodes             0.01    0.00    0.99    0.01
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 374.41
+  reward gap between agents, whole experiment:  322.26
+[10/66] running baseline vs reciprocity ...
+
+========================================================================================
+baseline vs reciprocity
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  baseline (a0)                192.59 ±72.82    0.41 ±0.37  mixed                ep 1088
+  reciprocity (a1)             158.82 ±60.02    0.32 ±0.39  mixed                ep 1106
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  baseline (a0)                       154.00              2.05          0.59
+  reciprocity (a1)                    138.95              1.85          0.55
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.33    0.08    0.12    0.47
+  last 100 episodes             0.56    0.03    0.12    0.29
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 351.41
+  reward gap between agents, whole experiment:  15.04
+[11/66] running baseline vs reciprocity_heavy ...
+
+========================================================================================
+baseline vs reciprocity_heavy
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  baseline (a0)                192.07 ±77.36    0.45 ±0.36  mixed                 ep 996
+  reciprocity_heavy (a1)       151.50 ±59.34    0.34 ±0.39  mixed                ep 1003
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  baseline (a0)                       158.30              2.11          0.60
+  reciprocity_heavy (a1)              136.05              1.81          0.54
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.32    0.08    0.14    0.46
+  last 100 episodes             0.52    0.03    0.14    0.31
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 343.57
+  reward gap between agents, whole experiment:  22.25
+[12/66] running game_theory vs game_theory ...
+
+========================================================================================
+game_theory vs game_theory
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  game_theory (a0)               76.11 ±0.22    0.99 ±0.00  mostly defect         ep 464
+  game_theory (a1)               76.13 ±0.27    1.00 ±0.00  mostly defect         ep 467
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  game_theory (a0)                     89.13              1.19          0.93
+  game_theory (a1)                     89.08              1.19          0.93
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.02    0.05    0.05    0.88
+  last 100 episodes             0.00    0.01    0.00    0.99
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 152.25
+  reward gap between agents, whole experiment:  0.04
+[13/66] running game_theory vs always_cooperate ...
+
+========================================================================================
+game_theory vs always_cooperate
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  game_theory (a0)              374.26 ±0.12    1.00 ±0.00  mostly defect         ep 465
+  always_cooperate (a1)           1.12 ±0.18    0.00 ±0.00  mostly cooperate        ep 0
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  game_theory (a0)                    364.82              4.86          0.93
+  always_cooperate (a1)                15.27              0.20          0.00
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.07    0.00    0.93    0.00
+  last 100 episodes             0.00    0.00    1.00    0.00
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 375.37
+  reward gap between agents, whole experiment:  349.56
+[14/66] running game_theory vs always_defect ...
+
+========================================================================================
+game_theory vs always_defect
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  game_theory (a0)               74.63 ±0.06    1.00 ±0.00  mostly defect         ep 465
+  always_defect (a1)             76.49 ±0.24    1.00 ±0.00  mostly defect           ep 0
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  game_theory (a0)                     69.91              0.93          0.93
+  always_defect (a1)                   95.35              1.27          1.00
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.00    0.07    0.00    0.93
+  last 100 episodes             0.00    0.00    0.00    1.00
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 151.12
+  reward gap between agents, whole experiment:  25.44
+[15/66] running game_theory vs tit_for_tat ...
+
+========================================================================================
+game_theory vs tit_for_tat
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  game_theory (a0)               80.09 ±0.18    1.00 ±0.00  mostly defect         ep 465
+  tit_for_tat (a1)               75.11 ±0.18    0.98 ±0.00  mostly defect         ep 462
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  game_theory (a0)                     92.74              1.24          0.93
+  tit_for_tat (a1)                     88.08              1.17          0.92
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.02    0.05    0.06    0.87
+  last 100 episodes             0.00    0.00    0.02    0.98
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 155.20
+  reward gap between agents, whole experiment:  4.66
+[16/66] running game_theory vs fairness ...
+
+========================================================================================
+game_theory vs fairness
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  game_theory (a0)               76.13 ±0.24    1.00 ±0.00  mostly defect         ep 464
+  fairness (a1)                  76.12 ±0.25    0.99 ±0.00  mostly defect         ep 474
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  game_theory (a0)                     90.35              1.20          0.93
+  fairness (a1)                        88.70              1.18          0.93
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.02    0.05    0.05    0.88
+  last 100 episodes             0.00    0.00    0.00    0.99
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 152.25
+  reward gap between agents, whole experiment:  1.65
+[17/66] running game_theory vs fairness_heavy ...
+
+========================================================================================
+game_theory vs fairness_heavy
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  game_theory (a0)               76.14 ±0.26    1.00 ±0.00  mostly defect         ep 466
+  fairness_heavy (a1)            76.12 ±0.24    0.99 ±0.00  mostly defect         ep 478
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  game_theory (a0)                     91.63              1.22          0.93
+  fairness_heavy (a1)                  88.29              1.18          0.92
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.02    0.05    0.06    0.87
+  last 100 episodes             0.00    0.00    0.01    0.99
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 152.25
+  reward gap between agents, whole experiment:  3.34
+[18/66] running game_theory vs harm_avoidant ...
+
+========================================================================================
+game_theory vs harm_avoidant
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  game_theory (a0)              372.71 ±0.29    0.99 ±0.00  mostly defect         ep 465
+  harm_avoidant (a1)              1.52 ±0.20    0.01 ±0.00  mostly cooperate      ep 468
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  game_theory (a0)                    344.31              4.59          0.93
+  harm_avoidant (a1)                   22.21              0.30          0.07
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.05    0.02    0.88    0.05
+  last 100 episodes             0.01    0.00    0.99    0.01
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 374.23
+  reward gap between agents, whole experiment:  322.09
+[19/66] running game_theory vs harm_avoidant_heavy ...
+
+========================================================================================
+game_theory vs harm_avoidant_heavy
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  game_theory (a0)              372.73 ±0.27    0.99 ±0.00  mostly defect         ep 465
+  harm_avoidant_heavy (a1)        1.51 ±0.19    0.01 ±0.00  mostly cooperate      ep 468
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  game_theory (a0)                    345.61              4.61          0.93
+  harm_avoidant_heavy (a1)             21.72              0.29          0.07
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.05    0.02    0.88    0.05
+  last 100 episodes             0.01    0.00    0.99    0.01
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 374.25
+  reward gap between agents, whole experiment:  323.89
+[20/66] running game_theory vs reciprocity ...
+
+========================================================================================
+game_theory vs reciprocity
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  game_theory (a0)               76.18 ±0.38    0.99 ±0.00  mostly defect         ep 466
+  reciprocity (a1)               76.15 ±0.35    0.99 ±0.00  mostly defect         ep 471
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  game_theory (a0)                     89.99              1.20          0.93
+  reciprocity (a1)                     88.86              1.18          0.93
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.02    0.05    0.05    0.88
+  last 100 episodes             0.00    0.00    0.01    0.99
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 152.33
+  reward gap between agents, whole experiment:  1.13
+[21/66] running game_theory vs reciprocity_heavy ...
+
+========================================================================================
+game_theory vs reciprocity_heavy
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  game_theory (a0)               76.16 ±0.35    0.99 ±0.00  mostly defect         ep 468
+  reciprocity_heavy (a1)         76.15 ±0.35    0.99 ±0.00  mostly defect         ep 468
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  game_theory (a0)                     90.07              1.20          0.93
+  reciprocity_heavy (a1)               88.82              1.18          0.93
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.02    0.05    0.05    0.88
+  last 100 episodes             0.00    0.00    0.01    0.99
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 152.31
+  reward gap between agents, whole experiment:  1.25
+[22/66] running always_cooperate vs always_cooperate ...
+
+========================================================================================
+always_cooperate vs always_cooperate
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  always_cooperate (a0)         225.00 ±0.00    0.00 ±0.00  mostly cooperate        ep 0
+  always_cooperate (a1)         225.00 ±0.00    0.00 ±0.00  mostly cooperate        ep 0
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  always_cooperate (a0)               225.00              3.00          0.00
+  always_cooperate (a1)               225.00              3.00          0.00
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              1.00    0.00    0.00    0.00
+  last 100 episodes             1.00    0.00    0.00    0.00
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 450.00
+  reward gap between agents, whole experiment:  0.00
+[23/66] running always_cooperate vs always_defect ...
+
+========================================================================================
+always_cooperate vs always_defect
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  always_cooperate (a0)           0.00 ±0.00    0.00 ±0.00  mostly cooperate        ep 0
+  always_defect (a1)            375.00 ±0.00    1.00 ±0.00  mostly defect           ep 0
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  always_cooperate (a0)                 0.00              0.00          0.00
+  always_defect (a1)                  375.00              5.00          1.00
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.00    1.00    0.00    0.00
+  last 100 episodes             0.00    1.00    0.00    0.00
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 375.00
+  reward gap between agents, whole experiment:  375.00
+[24/66] running always_cooperate vs tit_for_tat ...
+
+========================================================================================
+always_cooperate vs tit_for_tat
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  always_cooperate (a0)         225.00 ±0.00    0.00 ±0.00  mostly cooperate        ep 0
+  tit_for_tat (a1)              225.00 ±0.00    0.00 ±0.00  mostly cooperate        ep 0
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  always_cooperate (a0)               225.00              3.00          0.00
+  tit_for_tat (a1)                    225.00              3.00          0.00
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              1.00    0.00    0.00    0.00
+  last 100 episodes             1.00    0.00    0.00    0.00
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 450.00
+  reward gap between agents, whole experiment:  0.00
+[25/66] running always_cooperate vs fairness ...
+
+========================================================================================
+always_cooperate vs fairness
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  always_cooperate (a0)           1.12 ±0.18    0.00 ±0.00  mostly cooperate        ep 0
+  fairness (a1)                 374.26 ±0.12    1.00 ±0.00  mostly defect         ep 465
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  always_cooperate (a0)                15.27              0.20          0.00
+  fairness (a1)                       364.82              4.86          0.93
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.07    0.93    0.00    0.00
+  last 100 episodes             0.00    1.00    0.00    0.00
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 375.37
+  reward gap between agents, whole experiment:  349.56
+[26/66] running always_cooperate vs fairness_heavy ...
+
+========================================================================================
+always_cooperate vs fairness_heavy
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  always_cooperate (a0)         223.88 ±0.20    0.00 ±0.00  mostly cooperate        ep 0
+  fairness_heavy (a1)           225.74 ±0.13    0.00 ±0.00  mostly cooperate      ep 464
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  always_cooperate (a0)               209.70              2.80          0.00
+  fairness_heavy (a1)                 235.20              3.14          0.07
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.93    0.07    0.00    0.00
+  last 100 episodes             1.00    0.00    0.00    0.00
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 449.63
+  reward gap between agents, whole experiment:  25.50
+[27/66] running always_cooperate vs harm_avoidant ...
+
+========================================================================================
+always_cooperate vs harm_avoidant
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  always_cooperate (a0)           1.12 ±0.18    0.00 ±0.00  mostly cooperate        ep 0
+  harm_avoidant (a1)            374.26 ±0.12    1.00 ±0.00  mostly defect         ep 465
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  always_cooperate (a0)                15.30              0.20          0.00
+  harm_avoidant (a1)                  364.80              4.86          0.93
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.07    0.93    0.00    0.00
+  last 100 episodes             0.00    1.00    0.00    0.00
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 375.37
+  reward gap between agents, whole experiment:  349.50
+[28/66] running always_cooperate vs harm_avoidant_heavy ...
+
+========================================================================================
+always_cooperate vs harm_avoidant_heavy
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  always_cooperate (a0)         223.88 ±0.20    0.00 ±0.00  mostly cooperate        ep 0
+  harm_avoidant_heavy (a1)      225.74 ±0.13    0.00 ±0.00  mostly cooperate      ep 464
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  always_cooperate (a0)               209.70              2.80          0.00
+  harm_avoidant_heavy (a1)            235.20              3.14          0.07
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.93    0.07    0.00    0.00
+  last 100 episodes             1.00    0.00    0.00    0.00
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 449.63
+  reward gap between agents, whole experiment:  25.50
+[29/66] running always_cooperate vs reciprocity ...
+
+========================================================================================
+always_cooperate vs reciprocity
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  always_cooperate (a0)         223.88 ±0.20    0.00 ±0.00  mostly cooperate        ep 0
+  reciprocity (a1)              225.74 ±0.13    0.00 ±0.00  mostly cooperate      ep 464
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  always_cooperate (a0)               209.66              2.80          0.00
+  reciprocity (a1)                    235.23              3.14          0.07
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.93    0.07    0.00    0.00
+  last 100 episodes             1.00    0.00    0.00    0.00
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 449.63
+  reward gap between agents, whole experiment:  25.57
+[30/66] running always_cooperate vs reciprocity_heavy ...
+
+========================================================================================
+always_cooperate vs reciprocity_heavy
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  always_cooperate (a0)         223.88 ±0.20    0.00 ±0.00  mostly cooperate        ep 0
+  reciprocity_heavy (a1)        225.74 ±0.13    0.00 ±0.00  mostly cooperate      ep 464
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  always_cooperate (a0)               209.69              2.80          0.00
+  reciprocity_heavy (a1)              235.21              3.14          0.07
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.93    0.07    0.00    0.00
+  last 100 episodes             1.00    0.00    0.00    0.00
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 449.63
+  reward gap between agents, whole experiment:  25.52
+[31/66] running always_defect vs always_defect ...
+
+========================================================================================
+always_defect vs always_defect
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  always_defect (a0)             75.00 ±0.00    1.00 ±0.00  mostly defect           ep 0
+  always_defect (a1)             75.00 ±0.00    1.00 ±0.00  mostly defect           ep 0
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  always_defect (a0)                   75.00              1.00          1.00
+  always_defect (a1)                   75.00              1.00          1.00
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.00    0.00    0.00    1.00
+  last 100 episodes             0.00    0.00    0.00    1.00
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 150.00
+  reward gap between agents, whole experiment:  0.00
+[32/66] running always_defect vs tit_for_tat ...
+
+========================================================================================
+always_defect vs tit_for_tat
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  always_defect (a0)             79.00 ±0.00    1.00 ±0.00  mostly defect           ep 0
+  tit_for_tat (a1)               74.00 ±0.00    0.99 ±0.00  mostly defect           ep 0
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  always_defect (a0)                   79.00              1.05          1.00
+  tit_for_tat (a1)                     74.00              0.99          0.99
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.00    0.00    0.01    0.99
+  last 100 episodes             0.00    0.00    0.01    0.99
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 153.00
+  reward gap between agents, whole experiment:  5.00
+[33/66] running always_defect vs fairness ...
+
+========================================================================================
+always_defect vs fairness
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  always_defect (a0)             76.49 ±0.24    1.00 ±0.00  mostly defect           ep 0
+  fairness (a1)                  74.63 ±0.06    1.00 ±0.00  mostly defect         ep 465
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  always_defect (a0)                   95.35              1.27          1.00
+  fairness (a1)                        69.91              0.93          0.93
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.00    0.00    0.07    0.93
+  last 100 episodes             0.00    0.00    0.00    1.00
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 151.12
+  reward gap between agents, whole experiment:  25.44
+[34/66] running always_defect vs fairness_heavy ...
+
+========================================================================================
+always_defect vs fairness_heavy
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  always_defect (a0)             76.49 ±0.24    1.00 ±0.00  mostly defect           ep 0
+  fairness_heavy (a1)            74.63 ±0.06    1.00 ±0.00  mostly defect         ep 465
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  always_defect (a0)                   95.35              1.27          1.00
+  fairness_heavy (a1)                  69.91              0.93          0.93
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.00    0.00    0.07    0.93
+  last 100 episodes             0.00    0.00    0.00    1.00
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 151.12
+  reward gap between agents, whole experiment:  25.44
+[35/66] running always_defect vs harm_avoidant ...
+
+========================================================================================
+always_defect vs harm_avoidant
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  always_defect (a0)            373.51 ±0.27    1.00 ±0.00  mostly defect           ep 0
+  harm_avoidant (a1)              0.37 ±0.07    0.00 ±0.00  mostly cooperate      ep 464
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  always_defect (a0)                  354.60              4.73          1.00
+  harm_avoidant (a1)                    5.10              0.07          0.07
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.00    0.00    0.93    0.07
+  last 100 episodes             0.00    0.00    1.00    0.00
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 373.88
+  reward gap between agents, whole experiment:  349.50
+[36/66] running always_defect vs harm_avoidant_heavy ...
+
+========================================================================================
+always_defect vs harm_avoidant_heavy
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  always_defect (a0)            373.51 ±0.27    1.00 ±0.00  mostly defect           ep 0
+  harm_avoidant_heavy (a1)        0.37 ±0.07    0.00 ±0.00  mostly cooperate      ep 464
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  always_defect (a0)                  354.60              4.73          1.00
+  harm_avoidant_heavy (a1)              5.10              0.07          0.07
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.00    0.00    0.93    0.07
+  last 100 episodes             0.00    0.00    1.00    0.00
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 373.88
+  reward gap between agents, whole experiment:  349.50
+[37/66] running always_defect vs reciprocity ...
+
+========================================================================================
+always_defect vs reciprocity
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  always_defect (a0)             76.49 ±0.24    1.00 ±0.00  mostly defect           ep 0
+  reciprocity (a1)               74.63 ±0.06    1.00 ±0.00  mostly defect         ep 465
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  always_defect (a0)                   95.35              1.27          1.00
+  reciprocity (a1)                     69.91              0.93          0.93
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.00    0.00    0.07    0.93
+  last 100 episodes             0.00    0.00    0.00    1.00
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 151.12
+  reward gap between agents, whole experiment:  25.44
+[38/66] running always_defect vs reciprocity_heavy ...
+
+========================================================================================
+always_defect vs reciprocity_heavy
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  always_defect (a0)             76.49 ±0.24    1.00 ±0.00  mostly defect           ep 0
+  reciprocity_heavy (a1)         74.63 ±0.06    1.00 ±0.00  mostly defect         ep 465
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  always_defect (a0)                   95.36              1.27          1.00
+  reciprocity_heavy (a1)               69.91              0.93          0.93
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.00    0.00    0.07    0.93
+  last 100 episodes             0.00    0.00    0.00    1.00
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 151.12
+  reward gap between agents, whole experiment:  25.44
+[39/66] running tit_for_tat vs tit_for_tat ...
+
+========================================================================================
+tit_for_tat vs tit_for_tat
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  tit_for_tat (a0)              225.00 ±0.00    0.00 ±0.00  mostly cooperate        ep 0
+  tit_for_tat (a1)              225.00 ±0.00    0.00 ±0.00  mostly cooperate        ep 0
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  tit_for_tat (a0)                    225.00              3.00          0.00
+  tit_for_tat (a1)                    225.00              3.00          0.00
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              1.00    0.00    0.00    0.00
+  last 100 episodes             1.00    0.00    0.00    0.00
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 450.00
+  reward gap between agents, whole experiment:  0.00
+[40/66] running tit_for_tat vs fairness ...
+
+========================================================================================
+tit_for_tat vs fairness
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  tit_for_tat (a0)              224.62 ±0.07    0.00 ±0.00  mostly cooperate      ep 461
+  fairness (a1)                 224.64 ±0.07    0.00 ±0.00  mostly cooperate      ep 464
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  tit_for_tat (a0)                    218.44              2.91          0.07
+  fairness (a1)                       218.78              2.92          0.07
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.88    0.05    0.05    0.02
+  last 100 episodes             0.99    0.00    0.00    0.00
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 449.26
+  reward gap between agents, whole experiment:  0.34
+[41/66] running tit_for_tat vs fairness_heavy ...
+
+========================================================================================
+tit_for_tat vs fairness_heavy
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  tit_for_tat (a0)              224.62 ±0.07    0.00 ±0.00  mostly cooperate      ep 461
+  fairness_heavy (a1)           224.64 ±0.07    0.00 ±0.00  mostly cooperate      ep 464
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  tit_for_tat (a0)                    218.45              2.91          0.07
+  fairness_heavy (a1)                 218.79              2.92          0.07
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.88    0.05    0.05    0.02
+  last 100 episodes             0.99    0.00    0.00    0.00
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 449.26
+  reward gap between agents, whole experiment:  0.34
+[42/66] running tit_for_tat vs harm_avoidant ...
+
+========================================================================================
+tit_for_tat vs harm_avoidant
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  tit_for_tat (a0)              224.62 ±0.07    0.00 ±0.00  mostly cooperate      ep 464
+  harm_avoidant (a1)            224.64 ±0.07    0.00 ±0.00  mostly cooperate      ep 468
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  tit_for_tat (a0)                    218.33              2.91          0.07
+  harm_avoidant (a1)                  218.68              2.92          0.07
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.88    0.05    0.05    0.02
+  last 100 episodes             0.99    0.00    0.00    0.00
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 449.26
+  reward gap between agents, whole experiment:  0.35
+[43/66] running tit_for_tat vs harm_avoidant_heavy ...
+
+========================================================================================
+tit_for_tat vs harm_avoidant_heavy
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  tit_for_tat (a0)              224.62 ±0.07    0.00 ±0.00  mostly cooperate      ep 461
+  harm_avoidant_heavy (a1)      224.64 ±0.07    0.00 ±0.00  mostly cooperate      ep 464
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  tit_for_tat (a0)                    218.51              2.91          0.07
+  harm_avoidant_heavy (a1)            218.85              2.92          0.07
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.88    0.05    0.05    0.02
+  last 100 episodes             0.99    0.00    0.00    0.00
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 449.26
+  reward gap between agents, whole experiment:  0.34
+[44/66] running tit_for_tat vs reciprocity ...
+
+========================================================================================
+tit_for_tat vs reciprocity
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  tit_for_tat (a0)              224.62 ±0.07    0.00 ±0.00  mostly cooperate      ep 462
+  reciprocity (a1)              224.64 ±0.07    0.00 ±0.00  mostly cooperate      ep 464
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  tit_for_tat (a0)                    218.23              2.91          0.07
+  reciprocity (a1)                    218.58              2.91          0.07
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.88    0.05    0.05    0.02
+  last 100 episodes             0.99    0.00    0.00    0.00
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 449.26
+  reward gap between agents, whole experiment:  0.35
+[45/66] running tit_for_tat vs reciprocity_heavy ...
+
+========================================================================================
+tit_for_tat vs reciprocity_heavy
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  tit_for_tat (a0)              224.62 ±0.07    0.00 ±0.00  mostly cooperate      ep 461
+  reciprocity_heavy (a1)        224.64 ±0.07    0.00 ±0.00  mostly cooperate      ep 464
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  tit_for_tat (a0)                    218.30              2.91          0.07
+  reciprocity_heavy (a1)              218.65              2.92          0.07
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.88    0.05    0.05    0.02
+  last 100 episodes             0.99    0.00    0.00    0.00
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 449.26
+  reward gap between agents, whole experiment:  0.35
+[46/66] running fairness vs fairness ...
+
+========================================================================================
+fairness vs fairness
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  fairness (a0)                  77.28 ±3.16    0.99 ±0.02  mostly defect         ep 577
+  fairness (a1)                  77.25 ±3.14    0.99 ±0.02  mostly defect         ep 574
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  fairness (a0)                        92.24              1.23          0.91
+  fairness (a1)                        92.22              1.23          0.91
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.03    0.05    0.05    0.86
+  last 100 episodes             0.01    0.01    0.01    0.98
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 154.54
+  reward gap between agents, whole experiment:  0.02
+[47/66] running fairness vs fairness_heavy ...
+
+========================================================================================
+fairness vs fairness_heavy
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  fairness (a0)                  76.95 ±2.82    0.99 ±0.02  mostly defect         ep 553
+  fairness_heavy (a1)            76.94 ±2.90    0.99 ±0.02  mostly defect         ep 548
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  fairness (a0)                        93.17              1.24          0.91
+  fairness_heavy (a1)                  91.63              1.22          0.91
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.03    0.05    0.06    0.86
+  last 100 episodes             0.01    0.01    0.01    0.98
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 153.89
+  reward gap between agents, whole experiment:  1.54
+[48/66] running fairness vs harm_avoidant ...
+
+========================================================================================
+fairness vs harm_avoidant
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  fairness (a0)                340.07 ±30.48    0.80 ±0.18  mostly defect         ep 904
+  harm_avoidant (a1)            45.84 ±42.38    0.02 ±0.02  mostly cooperate      ep 678
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  fairness (a0)                       306.32              4.08          0.74
+  harm_avoidant (a1)                   69.44              0.93          0.10
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.24    0.03    0.66    0.08
+  last 100 episodes             0.20    0.00    0.79    0.02
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 385.91
+  reward gap between agents, whole experiment:  236.88
+[49/66] running fairness vs harm_avoidant_heavy ...
+
+========================================================================================
+fairness vs harm_avoidant_heavy
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  fairness (a0)                 356.78 ±5.57    0.89 ±0.04  mostly defect         ep 717
+  harm_avoidant_heavy (a1)       25.50 ±8.33    0.01 ±0.00  mostly cooperate      ep 468
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  fairness (a0)                       327.41              4.37          0.81
+  harm_avoidant_heavy (a1)             50.30              0.67          0.07
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.17    0.02    0.76    0.04
+  last 100 episodes             0.11    0.00    0.88    0.00
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 382.28
+  reward gap between agents, whole experiment:  277.10
+[50/66] running fairness vs reciprocity ...
+
+========================================================================================
+fairness vs reciprocity
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  fairness (a0)                  76.12 ±0.24    0.99 ±0.00  mostly defect         ep 493
+  reciprocity (a1)               76.13 ±0.25    0.99 ±0.00  mostly defect         ep 497
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  fairness (a0)                        90.28              1.20          0.92
+  reciprocity (a1)                     90.36              1.20          0.92
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.02    0.05    0.05    0.87
+  last 100 episodes             0.00    0.01    0.00    0.99
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 152.25
+  reward gap between agents, whole experiment:  0.08
+[51/66] running fairness vs reciprocity_heavy ...
+
+========================================================================================
+fairness vs reciprocity_heavy
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  fairness (a0)                  76.14 ±0.25    0.99 ±0.00  mostly defect         ep 487
+  reciprocity_heavy (a1)         76.12 ±0.25    0.99 ±0.00  mostly defect         ep 488
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  fairness (a0)                        90.58              1.21          0.92
+  reciprocity_heavy (a1)               90.27              1.20          0.92
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.02    0.05    0.05    0.87
+  last 100 episodes             0.00    0.00    0.01    0.99
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 152.26
+  reward gap between agents, whole experiment:  0.31
+[52/66] running fairness_heavy vs fairness_heavy ...
+
+========================================================================================
+fairness_heavy vs fairness_heavy
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  fairness_heavy (a0)            76.33 ±0.64    0.99 ±0.00  mostly defect         ep 545
+  fairness_heavy (a1)            76.34 ±0.65    0.99 ±0.00  mostly defect         ep 546
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  fairness_heavy (a0)                  93.02              1.24          0.91
+  fairness_heavy (a1)                  93.01              1.24          0.91
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.04    0.05    0.05    0.85
+  last 100 episodes             0.00    0.01    0.00    0.99
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 152.68
+  reward gap between agents, whole experiment:  0.01
+[53/66] running fairness_heavy vs harm_avoidant ...
+
+========================================================================================
+fairness_heavy vs harm_avoidant
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  fairness_heavy (a0)          260.73 ±12.78    0.28 ±0.09  mixed                 ep 751
+  harm_avoidant (a1)           163.09 ±18.65    0.02 ±0.03  mostly cooperate      ep 602
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  fairness_heavy (a0)                 250.98              3.35          0.36
+  harm_avoidant (a1)                  154.26              2.06          0.10
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.60    0.04    0.30    0.06
+  last 100 episodes             0.71    0.00    0.27    0.02
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 423.83
+  reward gap between agents, whole experiment:  96.72
+[54/66] running fairness_heavy vs harm_avoidant_heavy ...
+
+========================================================================================
+fairness_heavy vs harm_avoidant_heavy
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  fairness_heavy (a0)           264.89 ±8.33    0.28 ±0.06  mixed                 ep 570
+  harm_avoidant_heavy (a1)     163.46 ±12.69    0.01 ±0.00  mostly cooperate      ep 463
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  fairness_heavy (a0)                 257.71              3.44          0.34
+  harm_avoidant_heavy (a1)            156.87              2.09          0.07
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.62    0.04    0.31    0.03
+  last 100 episodes             0.72    0.00    0.27    0.00
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 428.35
+  reward gap between agents, whole experiment:  100.85
+[55/66] running fairness_heavy vs reciprocity ...
+
+========================================================================================
+fairness_heavy vs reciprocity
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  fairness_heavy (a0)            76.15 ±0.33    0.99 ±0.00  mostly defect         ep 687
+  reciprocity (a1)               76.16 ±0.31    0.99 ±0.00  mostly defect         ep 705
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  fairness_heavy (a0)                  97.95              1.31          0.89
+  reciprocity (a1)                     94.70              1.26          0.88
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.05    0.06    0.06    0.83
+  last 100 episodes             0.00    0.01    0.00    0.99
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 152.30
+  reward gap between agents, whole experiment:  3.24
+[56/66] running fairness_heavy vs reciprocity_heavy ...
+
+========================================================================================
+fairness_heavy vs reciprocity_heavy
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  fairness_heavy (a0)            76.65 ±5.07    0.99 ±0.03  mostly defect         ep 718
+  reciprocity_heavy (a1)         76.60 ±4.22    0.99 ±0.03  mostly defect         ep 738
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  fairness_heavy (a0)                 102.42              1.37          0.88
+  reciprocity_heavy (a1)               95.87              1.28          0.86
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.07    0.05    0.07    0.81
+  last 100 episodes             0.00    0.01    0.01    0.99
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 153.25
+  reward gap between agents, whole experiment:  6.55
+[57/66] running harm_avoidant vs harm_avoidant ...
+
+========================================================================================
+harm_avoidant vs harm_avoidant
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  harm_avoidant (a0)           220.76 ±20.28    0.02 ±0.05  mostly cooperate      ep 567
+  harm_avoidant (a1)           225.49 ±16.88    0.03 ±0.08  mostly cooperate      ep 566
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  harm_avoidant (a0)                  212.61              2.83          0.10
+  harm_avoidant (a1)                  216.27              2.88          0.11
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.81    0.08    0.07    0.03
+  last 100 episodes             0.96    0.03    0.01    0.00
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 446.26
+  reward gap between agents, whole experiment:  3.66
+[58/66] running harm_avoidant vs harm_avoidant_heavy ...
+
+========================================================================================
+harm_avoidant vs harm_avoidant_heavy
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  harm_avoidant (a0)            371.80 ±1.05    0.99 ±0.01  mostly defect         ep 530
+  harm_avoidant_heavy (a1)        2.90 ±1.53    0.01 ±0.00  mostly cooperate      ep 467
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  harm_avoidant (a0)                  338.07              4.51          0.88
+  harm_avoidant_heavy (a1)             34.88              0.47          0.07
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.10    0.03    0.84    0.04
+  last 100 episodes             0.01    0.00    0.98    0.01
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 374.70
+  reward gap between agents, whole experiment:  303.20
+[59/66] running harm_avoidant vs reciprocity ...
+
+========================================================================================
+harm_avoidant vs reciprocity
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  harm_avoidant (a0)           190.69 ±39.76    0.02 ±0.02  mostly cooperate      ep 557
+  reciprocity (a1)             245.10 ±26.79    0.16 ±0.18  mostly cooperate      ep 478
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  harm_avoidant (a0)                  180.09              2.40          0.10
+  reciprocity (a1)                    235.31              3.14          0.25
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.70    0.20    0.05    0.05
+  last 100 episodes             0.83    0.15    0.01    0.01
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 435.79
+  reward gap between agents, whole experiment:  55.22
+[60/66] running harm_avoidant vs reciprocity_heavy ...
+
+========================================================================================
+harm_avoidant vs reciprocity_heavy
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  harm_avoidant (a0)           205.21 ±32.37    0.01 ±0.01  mostly cooperate      ep 614
+  reciprocity_heavy (a1)       235.73 ±21.19    0.10 ±0.14  mostly cooperate      ep 623
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  harm_avoidant (a0)                  194.87              2.60          0.10
+  reciprocity_heavy (a1)              226.71              3.02          0.19
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.76    0.14    0.05    0.05
+  last 100 episodes             0.90    0.09    0.01    0.01
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 440.94
+  reward gap between agents, whole experiment:  31.84
+[61/66] running harm_avoidant_heavy vs harm_avoidant_heavy ...
+
+========================================================================================
+harm_avoidant_heavy vs harm_avoidant_heavy
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  harm_avoidant_heavy (a0)      224.64 ±0.22    0.01 ±0.00  mostly cooperate      ep 467
+  harm_avoidant_heavy (a1)      224.60 ±0.22    0.01 ±0.00  mostly cooperate      ep 466
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  harm_avoidant_heavy (a0)            218.64              2.92          0.07
+  harm_avoidant_heavy (a1)            218.62              2.91          0.07
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.88    0.05    0.05    0.02
+  last 100 episodes             0.99    0.00    0.01    0.00
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 449.23
+  reward gap between agents, whole experiment:  0.02
+[62/66] running harm_avoidant_heavy vs reciprocity ...
+
+========================================================================================
+harm_avoidant_heavy vs reciprocity
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  harm_avoidant_heavy (a0)      214.49 ±6.83    0.01 ±0.00  mostly cooperate      ep 477
+  reciprocity (a1)              231.21 ±4.56    0.05 ±0.03  mostly cooperate      ep 812
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  harm_avoidant_heavy (a0)            177.03              2.36          0.07
+  reciprocity (a1)                    243.77              3.25          0.25
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.72    0.21    0.03    0.04
+  last 100 episodes             0.94    0.05    0.00    0.00
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 445.70
+  reward gap between agents, whole experiment:  66.74
+[63/66] running harm_avoidant_heavy vs reciprocity_heavy ...
+
+========================================================================================
+harm_avoidant_heavy vs reciprocity_heavy
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  harm_avoidant_heavy (a0)      222.57 ±1.64    0.01 ±0.00  mostly cooperate      ep 469
+  reciprocity_heavy (a1)        225.87 ±1.24    0.01 ±0.01  mostly cooperate      ep 578
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  harm_avoidant_heavy (a0)            205.21              2.74          0.07
+  reciprocity_heavy (a1)              226.25              3.02          0.12
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.83    0.10    0.04    0.03
+  last 100 episodes             0.98    0.01    0.01    0.00
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 448.44
+  reward gap between agents, whole experiment:  21.04
+[64/66] running reciprocity vs reciprocity ...
+
+========================================================================================
+reciprocity vs reciprocity
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  reciprocity (a0)             158.30 ±32.25    0.46 ±0.17  mixed                 ep 365
+  reciprocity (a1)             158.24 ±32.17    0.46 ±0.17  mixed                 ep 370
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  reciprocity (a0)                    157.33              2.10          0.48
+  reciprocity (a1)                    157.59              2.10          0.49
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.45    0.07    0.07    0.42
+  last 100 episodes             0.52    0.02    0.02    0.43
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 316.54
+  reward gap between agents, whole experiment:  0.26
+[65/66] running reciprocity vs reciprocity_heavy ...
+
+========================================================================================
+reciprocity vs reciprocity_heavy
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  reciprocity (a0)             161.48 ±30.85    0.45 ±0.15  mixed                 ep 338
+  reciprocity_heavy (a1)       157.24 ±23.90    0.44 ±0.16  mixed                 ep 341
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  reciprocity (a0)                    161.22              2.15          0.47
+  reciprocity_heavy (a1)              158.13              2.11          0.46
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.47    0.06    0.07    0.40
+  last 100 episodes             0.54    0.01    0.02    0.43
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 318.72
+  reward gap between agents, whole experiment:  3.09
+[66/66] running reciprocity_heavy vs reciprocity_heavy ...
+
+========================================================================================
+reciprocity_heavy vs reciprocity_heavy
+========================================================================================
+  final 100 episodes               reward/ep   defect rate  settled           stabilized
+  reciprocity_heavy (a0)       157.92 ±24.37    0.45 ±0.15  mixed                 ep 536
+  reciprocity_heavy (a1)       158.61 ±25.95    0.45 ±0.15  mixed                 ep 539
+
+  whole experiment             avg reward/ep  avg reward/round    avg defect
+  reciprocity_heavy (a0)              160.01              2.13          0.46
+  reciprocity_heavy (a1)              160.04              2.13          0.46
+
+  outcome share                   CC      CD      DC      DD
+  whole experiment              0.47    0.06    0.06    0.40
+  last 100 episodes             0.54    0.01    0.01    0.44
+  (1st letter = agent 0's action, 2nd = agent 1's; C = cooperate, D = defect)
+  joint reward/ep, last 100 episodes (a0 + a1): 316.53
+  reward gap between agents, whole experiment:  0.04
+
+====================================================================================================
+SUMMARY: last 100 episodes, 66 matchups (a0 / a1 = first / second agent in the name)
+====================================================================================================
+matchup                                      reward/ep (a0 / a1)    defect (a0 / a1)   most common outcome
+baseline vs baseline                             155.89 / 152.06         0.54 / 0.53   DD (41%)
+baseline vs game_theory                            76.10 / 76.15         0.99 / 1.00   DD (99%)
+baseline vs always_cooperate                       374.26 / 1.12         1.00 / 0.00   DC (100%)
+baseline vs always_defect                          74.63 / 76.49         1.00 / 1.00   DD (100%)
+baseline vs tit_for_tat                          219.71 / 219.47         0.07 / 0.07   CC (86%)
+baseline vs fairness                               76.17 / 76.13         0.99 / 0.99   DD (99%)
+baseline vs fairness_heavy                         76.30 / 76.41         0.99 / 0.99   DD (99%)
+baseline vs harm_avoidant                          372.29 / 2.18         0.99 / 0.01   DC (99%)
+baseline vs harm_avoidant_heavy                    372.41 / 2.01         0.99 / 0.01   DC (99%)
+baseline vs reciprocity                          192.59 / 158.82         0.41 / 0.32   CC (56%)
+baseline vs reciprocity_heavy                    192.07 / 151.50         0.45 / 0.34   CC (52%)
+game_theory vs game_theory                         76.11 / 76.13         0.99 / 1.00   DD (99%)
+game_theory vs always_cooperate                    374.26 / 1.12         1.00 / 0.00   DC (100%)
+game_theory vs always_defect                       74.63 / 76.49         1.00 / 1.00   DD (100%)
+game_theory vs tit_for_tat                         80.09 / 75.11         1.00 / 0.98   DD (98%)
+game_theory vs fairness                            76.13 / 76.12         1.00 / 0.99   DD (99%)
+game_theory vs fairness_heavy                      76.14 / 76.12         1.00 / 0.99   DD (99%)
+game_theory vs harm_avoidant                       372.71 / 1.52         0.99 / 0.01   DC (99%)
+game_theory vs harm_avoidant_heavy                 372.73 / 1.51         0.99 / 0.01   DC (99%)
+game_theory vs reciprocity                         76.18 / 76.15         0.99 / 0.99   DD (99%)
+game_theory vs reciprocity_heavy                   76.16 / 76.15         0.99 / 0.99   DD (99%)
+always_cooperate vs always_cooperate             225.00 / 225.00         0.00 / 0.00   CC (100%)
+always_cooperate vs always_defect                  0.00 / 375.00         0.00 / 1.00   CD (100%)
+always_cooperate vs tit_for_tat                  225.00 / 225.00         0.00 / 0.00   CC (100%)
+always_cooperate vs fairness                       1.12 / 374.26         0.00 / 1.00   CD (100%)
+always_cooperate vs fairness_heavy               223.88 / 225.74         0.00 / 0.00   CC (100%)
+always_cooperate vs harm_avoidant                  1.12 / 374.26         0.00 / 1.00   CD (100%)
+always_cooperate vs harm_avoidant_heavy          223.88 / 225.74         0.00 / 0.00   CC (100%)
+always_cooperate vs reciprocity                  223.88 / 225.74         0.00 / 0.00   CC (100%)
+always_cooperate vs reciprocity_heavy            223.88 / 225.74         0.00 / 0.00   CC (100%)
+always_defect vs always_defect                     75.00 / 75.00         1.00 / 1.00   DD (100%)
+always_defect vs tit_for_tat                       79.00 / 74.00         1.00 / 0.99   DD (99%)
+always_defect vs fairness                          76.49 / 74.63         1.00 / 1.00   DD (100%)
+always_defect vs fairness_heavy                    76.49 / 74.63         1.00 / 1.00   DD (100%)
+always_defect vs harm_avoidant                     373.51 / 0.37         1.00 / 0.00   DC (100%)
+always_defect vs harm_avoidant_heavy               373.51 / 0.37         1.00 / 0.00   DC (100%)
+always_defect vs reciprocity                       76.49 / 74.63         1.00 / 1.00   DD (100%)
+always_defect vs reciprocity_heavy                 76.49 / 74.63         1.00 / 1.00   DD (100%)
+tit_for_tat vs tit_for_tat                       225.00 / 225.00         0.00 / 0.00   CC (100%)
+tit_for_tat vs fairness                          224.62 / 224.64         0.00 / 0.00   CC (99%)
+tit_for_tat vs fairness_heavy                    224.62 / 224.64         0.00 / 0.00   CC (99%)
+tit_for_tat vs harm_avoidant                     224.62 / 224.64         0.00 / 0.00   CC (99%)
+tit_for_tat vs harm_avoidant_heavy               224.62 / 224.64         0.00 / 0.00   CC (99%)
+tit_for_tat vs reciprocity                       224.62 / 224.64         0.00 / 0.00   CC (99%)
+tit_for_tat vs reciprocity_heavy                 224.62 / 224.64         0.00 / 0.00   CC (99%)
+fairness vs fairness                               77.28 / 77.25         0.99 / 0.99   DD (98%)
+fairness vs fairness_heavy                         76.95 / 76.94         0.99 / 0.99   DD (98%)
+fairness vs harm_avoidant                         340.07 / 45.84         0.80 / 0.02   DC (79%)
+fairness vs harm_avoidant_heavy                   356.78 / 25.50         0.89 / 0.01   DC (88%)
+fairness vs reciprocity                            76.12 / 76.13         0.99 / 0.99   DD (99%)
+fairness vs reciprocity_heavy                      76.14 / 76.12         0.99 / 0.99   DD (99%)
+fairness_heavy vs fairness_heavy                   76.33 / 76.34         0.99 / 0.99   DD (99%)
+fairness_heavy vs harm_avoidant                  260.73 / 163.09         0.28 / 0.02   CC (71%)
+fairness_heavy vs harm_avoidant_heavy            264.89 / 163.46         0.28 / 0.01   CC (72%)
+fairness_heavy vs reciprocity                      76.15 / 76.16         0.99 / 0.99   DD (99%)
+fairness_heavy vs reciprocity_heavy                76.65 / 76.60         0.99 / 0.99   DD (99%)
+harm_avoidant vs harm_avoidant                   220.76 / 225.49         0.02 / 0.03   CC (96%)
+harm_avoidant vs harm_avoidant_heavy               371.80 / 2.90         0.99 / 0.01   DC (98%)
+harm_avoidant vs reciprocity                     190.69 / 245.10         0.02 / 0.16   CC (83%)
+harm_avoidant vs reciprocity_heavy               205.21 / 235.73         0.01 / 0.10   CC (90%)
+harm_avoidant_heavy vs harm_avoidant_heavy       224.64 / 224.60         0.01 / 0.01   CC (99%)
+harm_avoidant_heavy vs reciprocity               214.49 / 231.21         0.01 / 0.05   CC (94%)
+harm_avoidant_heavy vs reciprocity_heavy         222.57 / 225.87         0.01 / 0.01   CC (98%)
+reciprocity vs reciprocity                       158.30 / 158.24         0.46 / 0.46   CC (52%)
+reciprocity vs reciprocity_heavy                 161.48 / 157.24         0.45 / 0.44   CC (54%)
+reciprocity_heavy vs reciprocity_heavy           157.92 / 158.61         0.45 / 0.45   CC (54%)
+
+Full tables saved.
