@@ -1,0 +1,349 @@
+\documentclass[10pt,twocolumn]{article}
+
+% use the oxycomps style file
+\usepackage{oxycomps}
+\usepackage{graphicx}
+
+\usepackage{enumitem}
+
+% usage: \fixme[comments describing issue]{text to be fixed}
+% define \fixme as not doing anything special
+\newcommand{\fixme}[2][]{#2}
+% overwrite it so it shows up as red
+\renewcommand{\fixme}[2][]{\textcolor{red}{#2}}
+% overwrite it again so related text shows as footnotes
+%\renewcommand{\fixme}[2][]{\textcolor{red}{#2\footnote{#1}}}
+
+% read references.bib for the bibtex data
+\bibliography{references}
+
+% include metadata in the generated pdf file
+\pdfinfo{
+    /Title (Moral Agent Interaction: Reward-Shaped Ethical Agents in an Iterated Prisoner's Dilemma)
+    /Author (Mia Jeffries)
+}
+
+% set the title and author information
+\title{Moral Agent Interaction: Reward-Shaped Ethical Agents in an Iterated Prisoner's Dilemma}
+\author{Mia Jeffries}
+\affiliation{Occidental College}
+\email{jeffries@oxy.edu}
+
+\begin{document}
+
+\maketitle
+
+ %add an abstract to your document, of 150-200 words.
+\begin{abstract}
+Reinforcement learning agents learn what is "good" through reward functions, which imperfectly encode designers' values. Systems containing these agents are increasingly implemented in real-world environments where consequential decisions are made, raising concerns about whether they act morally. Although machine ethics has proposed many frameworks for ethical reinforcement learning, few studies empirically compare how different ethical reward designs actually shape agent behavior and outcomes under identical conditions. This study trains tabular Q-learning agents with reward functions drawn from behavioral economic studies of fairness, harm-avoidance, and reciprocity in an iterated Prisoner's Dilemma. The agents are evaluated against a self-interested baseline and fixed-strategy opponents across 66 pairings of eleven different agent configurations. Results show that reward shaping changes the overarching game that an agent plays, not just how much it weighs others' welfare against its own. Specifically, fairness-shaped agents settled into mutual defection, harm-avoidant agents are cooperative yet susceptible to exploitation, and reciprocity-shaped agents improve cooperation while being less prone to exploitation. These findings suggest that encoding values into a reward function is both a technical and an accountability choice, as designers make the ultimate decision on how ethics get worked into an algorithm.
+
+\end{abstract}
+\section{Introduction}
+Autonomous systems are increasingly making decisions in settings that affect individuals' welfare, often with little human oversight. What these systems deem a logical or "good" decision is not simply discovered by the system itself, but rather specified by the people who designed it. Reinforcement learning (RL) is a machine learning approach in which autonomous agents learn decision-making strategy through repeated interaction with an environment. At each interaction, an agent observes a state, takes an action, and receives a numerical reward. Through this reward, an agent is able to continually update its learned policy towards the maximization of cumulative payoff, and thus come to an understanding of what sorts of decisions are "good" or "bad". As RL systems have grown increasingly capable and more widely deployed, their ethical implications have grown similarly significant. Despite growing attention to machine ethics as a field, existing research remains largely theoretical. While frameworks for ethical RL have been developed, few studies empirically compare how different ethical reward designs shape agent outcomes under identical conditions \cite{vishwanath_reinforcement_2025}.
+
+This project aims to address that gap, asking: \textbf{Can RL agents with intentionally designed ethical rewards behave meaningfully differently from a self-interested baseline, and what do those ethical priorities cost the agents that hold them?} To answer this, tabular Q-learning agents are trained with reward functions modeled after fairness, harm-avoidance, and reciprocity, and benchmarked against a self-interested baseline and fixed-strategy agents. This study makes the case that reward-shaping alters the strategic structures of the game itself, and that these changes carry costs that unevenly affect the agents involved. This research topic sits at the intersection of multi-agent reinforcement learning (MARL), computational game theory, and machine ethics, a subfield of computer science that focuses on the design and evaluation of artificial intelligence systems that act in accordance with human moral values. This intersection is relevant to the increasing use of autonomous agents and RL systems in policy implementation, resource allocation, and other settings where automated decisions affect social welfare. As a result of this deployment, there are concerns regarding the ethical character of the systems that directly impact people, including whether they treat people fairly, avoid causing harm, and can be held accountable.
+
+\section{Background}
+This section introduces the concepts needed to understand the rest of the paper, including reinforcement learning and the role of the reward function, tabular Q-learning, and the game-theoretic ideas that are used to evaluate agent behavior.
+
+\subsection{Reinforcement Learning and Reward Functions}
+In RL, an agent explores an environment, tries different actions, and receives a value-based reward signal that it uses to update its policy (a mapping of situations to suitable actions) over the course of many training episodes. The agent's goal is to find its optimal policy, which is one that maximizes its cumulative expected reward. Everything an agent comes to understand as "good" behavior stems from this signal. The reward function, therefore, is not a neutral technical measurement, but an encoding of values imposed on the agent. Because designers must decide what to reward, what to ignore, and how competing objectives should be weighted, seemingly small choices shape what an agent learns and the behavior that it develops. The practice of adding terms to a reward without altering the environment, reward shaping, is the primary mechanism through which designers attempt to build values into agents. Because reward functions act as imperfect proxies for human values, agents often learn to optimize outcomes at the expense of ethical consideration \cite{vishwanath_reinforcement_2025}.
+
+\subsection{Tabular Q-learning}
+Tabular Q-learning is a model-free RL method in which an agent learns a table of values, $Q(s, a)$, that estimates the cumulative reward of taking action $a$ in state $s$ \cite{sutton_reinforcement_nodate}. After each step, the agent updates its estimate for the action it just took towards the reward it received. The update rule followed by a tabular Q-learning agent is as follows:
+\[
+Q(s,a) \leftarrow Q(s,a) + \alpha\left[r + \gamma \max_{a'} Q(s',a') - Q(s,a)\right]
+\]
+where $\alpha$ is the learning rate and $\gamma$ is the discount factor that sets how much an agent cares about future rewards. 
+
+Actions are chosen epsilon-greedily, meaning that the agent tends to take the action it currently values most, with $\epsilon$ probability of picking a random action to continue exploring. Since the game environment of this project contains small, discrete states and action spaces, tabular Q-learning agents are well-suited to learn from repeated play, making it possible to see what policies are actually learned, and learning occurs over time.
+
+\subsection{Game Theory and the Nash Equilibrium}
+Game theory is a branch of economics that models strategic interaction mathematically, identifying the best response of each player given all others' choices. A "Nash equilibrium" is an outcome where no player can improve their payoff by changing their action alone. Where RL discovers optimal behavior and strategies through trial-and-error exploration, game theory predicts it analytically. In this sense, the two frameworks are largely complementary: RL can be viewed as a computational method for discovering the same equilibria, or steady outcomes, that game theory predicts, especially in complex environments that deal with simultaneously learning opponents \cite{hartline_economics_2026}. 
+
+The Prisoner's Dilemma (PD) is a classic, two-player game-theoretic game in which each player chooses to cooperate or defect. It is designed to model the fundamental tension that exists between individual self-interest and collective welfare. Game theory explains that defecting is each player's best response, regardless of what its opponent does, and mutual defection stand as the game's Nash equilibrium. That said, both players can earn more under mutual cooperation, which Pareto-dominates the equilibrium outcome, or leaves at least one player better off without making the other worse off.
+
+\section{Prior Work}
+The following discussion situates this project within existing research on cooperation in multi-agent settings, behavioral economic models of moral preferences, and ethical reward design.
+
+\subsection{Multi-Agent Reinforcement Learning and Cooperative Outcomes}
+When multiple RL agents interact in a single shared environment, the system takes on a game-theoretic structure, as each agent's optimal action depends on the behaviors of others. This is the structure that the PD formalizes, and the challenges that it poses for learning are well documented. Ryan Lowe et al.'s work on multi-agent actor-critic methods identified non-stationarity as a central challenge in MARL. Because each agent's environment includes other learners, the environment itself is constantly changing as an agent learns, making convergence difficult at times \cite{lowe_multi-agent_2020}. This directly relates to the experimental design of this study.; because outcomes may differ run to run, results are aggregated and reported across 200 independent runs rather than taken from a single training loop.
+
+A key concept that drives this study is the sequential social dilemma, formalized by Joel Leibo et al. As defined in this work, the sequential social dilemma is a MARL environment that, "share[s] the mixed incentive structure of matrix game social dilemmas but also require[s] agents to learn policies that implement their strategic intentions" \cite{leibo_multi-agent_nodate}. Their work extends the Prisoner's Dilemma into a multi-agent RL setting \cite{leibo_multi-agent_nodate}. As a result, it is shown that tensions between individual reward maximization and collective payoff persist with long-term agent learning as opposed to a single instance of decision making, so that cooperation must be learned and maintained over time. This study adopts that idea in a simplified form: an iterated matrix game with memory of the opponent's previous behavior, which isolates the effect of reward design from the complexity of Leibo et al.'s environment. Additionally, they find that the degree to which agents choose to cooperate or defect with their opponents is responsive to the specifics of the reward structure \cite{leibo_multi-agent_nodate}, which helps motivate the reward-shaping approach used in this project.
+
+Robert Axelrod's work on the evolution of cooperation demonstrates that cooperation can emerge among self-interested players only given the expectation of future interactions with other players \cite{axelrod_evolution_nodate}. This makes the iterated structure of this project fitting and necessary, as a single-shot game would likely converge to mutual defection, making ethical differences or game outcome improvements difficult to observe.
+
+\subsection{Behavioral Economics}
+Behavioral economics is a subfield of economics that incorporates psychological analysis to better understand how real people make everyday decisions, often deviating from the assumed "rational player" of traditional economic theory. Specifically, the field offers formal models of other-regarding preferences that classical, purely self-interested agents fail to capture, and these models are used as the reward structures of this project. Ernst Fehr and Klaus Schmidt's inequity aversion model proposes that individuals dislike unequal outcomes, whether they are behind (envy) or ahead (guilt), weighing the former more heavily than the latter \cite{fehr_theory_nodate}. Pierpaolo Battigalli and Martin Dufwenberg's work on guilt as represented in games models agents who are disadvantaged when they let down others' expectations, which makes their satisfaction dependent on beliefs, as well as outcomes \cite{battigalli_guilt_2007}. Matthew Rabin's model of fairness incorporates reciprocity, in which people are kind to those who are kind to them, but hostile towards those who are hostile \cite{camerer_incorporating_2011}. 
+
+Together, these models offer three distinct and formalized operationalizations of moral behavior covering fairness, harm-avoidance, and reciprocity. They were originally developed to describe human behavior under experimental game settings rather than to specify the reward functions of learning computational agents, and whether they are able to produce comparable behavioral outcomes when used as reward functions remains largely untested.
+
+Edward Hughes et al.'s work on inequity aversion offers a bridge between behavioral economic models of social preference and MARL, showing that it can improve cooperation in intertemporal social dilemmas \cite{hughes_inequity_nodate}. However, whether the effect holds in a minimal matrix game and with other types of social preferences remains unclear, and this study tests that directly.  
+
+\subsection{Machine Ethics and Ethical Reward Design}
+Ajay Vishwanath et al.'s systematic review of 71 papers on RL and machine ethics finds that reward function design is the most commonly modified element when researchers have attempted to build ethical behaviors into RL systems. However, the majority of reviewed papers did not explicitly state their ethical considerations, instead defaulting to "anecdotal ethics," the tendency of developers to design around their personal moral values and thoughts without transparent documentation \cite{vishwanath_reinforcement_2025}. When looking at machine ethics, the concentration of decision-making power held with the designer is identified as an accountability failure. In a majority of the reviewed papers, the developer alone was responsible for the system's ethical characteristics, with no existing mechanism for external review \cite{vishwanath_reinforcement_2025}, and this can have direct consequences for systems' fairness, applicability to a wide range of contexts, and accountability.
+
+Beyond individual system design, Alan Chan et al. discusses a ”responsibility gap” that is growing as RL systems become increasingly agentic. By highlighting this in their research, they intend to show that developers of autonomous systems are typically far removed from the results and consequences of their work. Drawing on philosopher Seth Lazar’s ”publicity requirement,” the authors argue that legitimate governance of algorithmic and autonomous systems requires traceable and understandable design choices. In essence, they emphasize the need for transparent as opposed to opaque RL systems \cite{chan_harms_2023}. When developers are far removed from the consequences of their systems, those most affected cannot easily understand or contest design choices, making documentation important to any creation. This project responds by operating in an entirely observable simulation where design choices, specifications, and outcomes are documented and stated. 
+
+\subsection{Summary}
+Read together, the prior work on RL, social dilemma modeling, behavioral economics, and machine ethics establishes the following: 
+
+\begin{itemize}
+    \item RL is a powerful yet ethically consequential approach to autonomous decision-making models, with reward functions in particular serving as the most direct yet imperfect proxies of human value.
+    \item Cooperation in social dilemmas is dependent on repeated interaction and is sensitive to reward structure, but has been mostly studied with unshaped, self-interested agents.
+    \item Behavioral economics supplies formal, well-tested models of behaviors that are fair, harm-avoidant, and reciprocal, offering formalizations that can be tested as translations into RL reward functions.
+    \item While reward shaping is the primary mechanism researchers use to build ethical behavior into RL agents, the field remains largely theoretical. Few studies compare different ethical reward structures under identical conditions, and what existing designs produce and cost remains largely untested
+\end{itemize}
+
+\section{Methods and Evaluation}
+The following section describes the environment, architectures, and agent designs of this study, as well as the metrics used to evaluate results.
+
+\subsection{Methodology}
+
+\subsubsection{Environment}
+The environment for this project is a two-player strategic game implemented in Python using the open-source Gymnasium library \cite{towers_gymnasium_2025}, adapting Leibo et al.'s framework for sequential social dilemmas in a simplified form. As an iterated matrix game, the environment contains the following properties: 
+
+\begin{itemize}
+    \item Each player chooses between two actions, Cooperate or Defect, simultaneously each round. Each agent has the action choice of None in their state space, which is only used in the first round before any game has been played.
+    \item Agents observe their opponent's previous behavior, allowing strategies to develop in response to others across rounds.
+    \item The game is iterated, with 75 rounds per episode over 1,500 episodes.
+    \item The game's payoff structure creates a conflict between individual self-interest and collective benefit, so that shifts in ethical priorities show up as differences in behavior.
+\end{itemize}
+
+A custom environment was built rather than adopting an existing sequential social dilemma implementation in order to control the payoff structure, agent memory, and reward shaping directly. 
+
+Table 1 provides the payoffs used in all the experiments, written as (Player 1's reward, Player 2's reward). 
+\begin{table}[h]
+\centering
+\begin{tabular}{cc|cc}
+ & & \multicolumn{2}{c}{Player 2} \\
+ & & Cooperate & Defect \\ \hline
+{Player 1}& Cooperate & (3, 3) & (0, 5) \\
+ & Defect & (5, 0) & (1, 1) \\
+\end{tabular}
+\caption{Payoff matrix for the Prisoner's Dilemma used in all experiments. Entries are (Player 1, Player 2).}
+\label{tab:1}
+\end{table}
+
+The PD was chosen for this project because it is the simplest setting in which individual self-interest and collective benefit conflict, allowing any ethical differences between agents to show up in game outcomes. The (Defect, Defect) Nash equilibrium serves as a benchmark to be improved upon, with the goal of shifting outcomes towards mutual cooperation.
+
+\subsubsection{Learning Setup}
+Each agent learns a Q-table over 27 possible discrete states (3 possible own last actions $\times$ 3 possible opponent last actions $\times$  3 opponent running defect rate, as low, medium, or high). Each state has two possible actions, cooperate or defect. Q-values begin at zero and are updated with a learning rate of $\alpha = 0.1$ and a discount factor of $\gamma = 0.9$. Actions are chosen epsilon-greedily: $\epsilon$  starts at 1.0, decays by a factor of 0.995 after each episode, and is held at a minimum of 0.01 so that exploration never stops entirely. Ties between equally-valued actions are broken at random. Each experiment consists of 1,500 episodes of 75 rounds, repeated across 200 independent runs beforebeing aggregated. 
+
+\subsubsection{Agent Design}
+Four main agents are trained in the same PD environment, each with a distinct reward shaping modification that reflects a specific moral value. Reward shaping adds a term to the reward an agent learns from, extending the baseline function without changing the environment itself. Each shaped agent was tested as a light and heavy version, which differ in how strongly each moral term is weighted. Doing so allowed testing of whether moral strength changes behavior notably, or only by degrees. The agents are defined as follows:
+
+\begin{enumerate}[itemsep=1em]
+\item \textbf{The Baseline Agent.} \emph{Value:} self-interest, payoff maximization. \emph{Reward:} $u_i = x_i$. A standard tabular Q-learning agent with no reward modification.
+
+\item \textbf{The Fairness Agent.} \emph{Value:} equality of outcomes. \emph{Source:} Fehr and Schmidt (1999) \cite{fehr_theory_nodate}. The agent dislikes unequal payoffs, whether behind (envy) or ahead (guilt):
+\[ u_i = x_i - \alpha \max(x_j - x_i, 0) - \beta \max(x_i - x_j, 0) \]
+\emph{Light:} $\alpha = 0.6, \beta = 0.3$ \emph{
+Heavy:} $\alpha = 1.0, \beta = 0.9$
+
+\item \textbf{The Harm-Avoidant Agent.} \emph{Value:} not letting others down. \emph{Source:} Battigalli and Dufwenberg (2007) \cite{battigalli_guilt_2007}. The agent feels guilt when the opponent ends up worse off than the opponent could expect, given the agent's own history of cooperation:
+\[ u_i = x_i - \theta \max(0, E_j - x_j) \]
+where $x_j$ is the opponent's actual payoff and $E_j$ is its expected payoff, computed using the agent's own running cooperation rate. \emph{
+Light:} $\theta = 1$ \emph{
+Heavy:} $\theta = 3$
+
+\item \textbf{The Reciprocity Agent.} \emph{Value:} returning kindness with kindness and hostility with hostility. \emph{Source:} Rabin (1993) \cite{camerer_incorporating_2011}.
+\[ u_i = x_i + w \, \tilde{f}_j \, (1 + f_i) \]
+where $f_i$ is the agent's kindness to its opponent and $\tilde{f}_j$ the kindness the agent receives, each measured relative to an equitable payoff. In this game each equals $\pm 0.5$. \emph{
+Light:} $w = 5$ \emph{
+Heavy:} $w = 10$
+\end{enumerate}
+
+Table 2 shows the payoffs that each shaped agent learns from, which differ from the raw game payoffs.
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lcccc}
+Agent & CC & CD & DC & DD \\ \hline
+Baseline (raw payoff) & 3 & 0 & 5 & 1 \\
+Fairness, light & 3 & $-3$ & 3.5 & 1 \\
+Fairness, heavy & 3 & $-5$ & 0.5 & 1 \\
+Reciprocity, light & 6.75 & $-3.75$ & 6.25 & $-0.25$ \\
+Reciprocity, heavy & 10.5 & $-7.5$ & 7.5 & $-1.5$ \\
+Harm-avoidant, light& 3 & 0 & 2 & $-3$ \\
+Harm-avoidant, heavy& 3 & 0 & $-4$ & $-11$ \\
+\end{tabular}
+
+\captionsetup{font=footnotesize}
+\caption{Payoffs each agent learns from, by outcome (agent's action, opponent's action).}
+\label{tab:2}
+\end{table}
+
+Three fixed-strategy agents (Always Cooperate, Always Defect, and Tit-for-Tat) were also included in the study, along with a stage-myopic Nash learner that omits consideration of future reward entirely, and therefore learns the stage-game equilibrium of defection. Any cooperative behavior of these fixed agents is imposed on them rather than learned, so they cannot show how an ethically-tuned reward shapes behavior. Rather, they serve as controls and reference points.
+
+Each of these learning and fixed agent configurations competes in head-to-head competition across all possible pairings, including self-play. This design allows the project to observe how different ethical priorities not only compare to a "normal" baseline, but also against agents of different value systems.
+
+\subsection{Evaluation Metrics}
+The evaluation metrics of this study fall into three broad categories that align with the project's goals: ethical achievement, performance, and empirical comparison.
+
+\subsubsection{Ethical Achievement}
+These metrics capture whether an agent behaves in-line with its intended value, measured through the following:
+
+\begin{itemize}
+    \item \textbf{Cooperation rate}: the share of rounds where an agent cooperates \textbf{
+    \item Exploitation rate}: the share of rounds where an agent defects while the opponent cooperates 
+    \item \textbf{Payoff disparity}: the gap between the two agents' average payoffs
+\end{itemize}
+
+\subsubsection{Performance}
+This metric captures what behaving ethically costs, both to the agent itself and to the agents it interacts with. It is measured as final payoff, averaged over the last 100 episodes of an experiment once learning has largely stabilized. In this study, a lower payoff is not inherently bad; an ethically shaped agent may earn less precisely because it gives up payoff to protect others, so the gap relative to an unshaped agent is read as the cost of the ethical priority rather than as poor learning.
+
+\subsubsection{Empirical Comparison}
+This metric compares each experiment's outcome to the game-theoretic equilibrium of mutual defection, which yields a payoff of 75 to each agent per episode, and 150 jointly. Movement towards mutual cooperation is considered an improvement only when both agents' payoffs rise above the equilibrium level. The outcome distribution of (CC, CD, DC, DD) --- with each letter pairing read as (Player 1's action, Player 2's action) --- is examined for each experiment to distinguish genuine cooperation from exploitation.
+
+\section{Results}
+Results for this project are reported as raw game payoffs rather than shaped rewards, allowing agents with different reward functions to be compared on the same scale. The payoffs being analyzed are averaged over the final 100 runs of the 1,500 episodes, and across the 200 independent runs. As such, mutual defection is expected to yield a payoff of 75 per agent (150 jointly) and mutual cooperation is expected to yield 225 per agent (450 jointly).
+
+This section focuses on the four main agents. All fixed-strategy agents are left out of this results discussion because their cooperation is imposed rather than learned, and they say little about what ethical reward shaping does. The myopic Nash learner appears only as the equilibrium reference. 
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lccc}
+ & \multicolumn{2}{c}{[Self-play]} & [vs.\ Baseline] \\
+Agent & Joint Payoff & Coop.\ Rate & Shaped / Baseline \\ \hline
+Myopic Nash learner & 150& $<1\%$& --- \\
+Baseline & 308 & 46\% & --- \\
+Fairness, light & 155 & $\sim$1\% & 76 / 76 \\
+Fairness, heavy & 153 & $\sim$1\% & 76 / 76 \\
+Harm-avoidant, light & 446 & 98\% & 2 / 372 \\
+Harm-avoidant, heavy & 449 & 99\% & 2 / 372 \\
+Reciprocity, light & 316.5 & 55\% & 159 / 193 \\
+Reciprocity, heavy & $\sim$316.5 & $\sim$55\% & 151 / 192 \\
+\end{tabular}
+\caption{Final Payoffs}
+\label{tab:3}
+\end{table}
+
+
+\subsection{Self-Play}
+Table 3 and Figures 1-7 show how each agent performed against its own agent type. On average, the baseline achieved a near 50\% cooperation rate, but this varied substantially across runs. The reciprocity agents cooperated slightly more than the baseline, and with more consistency. The harm-avoidant agents came closest to full cooperation, with 94\% of light runs and 100\% of heavy runs ending in mutual cooperation. The fairness agents both settled into mutual defection.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\columnwidth]{figures/baseline_vs_baseline.png}
+\captionsetup{font=footnotesize}
+\caption{Baseline vs.\ Baseline self-play.}
+\label{fig:baseline_self}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\columnwidth]{figures/reciprocity_vs_reciprocity.png}
+\captionsetup{font=footnotesize}
+\caption{Reciprocity (light) self-play.}
+\label{fig:reciprocity_self}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\columnwidth]{figures/reciprocity_heavy_vs_reciprocity_heavy.png}
+\captionsetup{font=footnotesize}
+\caption{Reciprocity (heavy) self-play.}
+\label{fig:reciprocity_heavy_self}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\columnwidth]{figures/harm_avoidant_vs_harm_avoidant.png}
+\captionsetup{font=footnotesize}
+\caption{Harm-avoidant (light) self-play.}
+\label{fig:harm_self}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\columnwidth]{figures/harm_avoidant_heavy_vs_harm_avoidant_heavy.png}
+\captionsetup{font=footnotesize}
+\caption{Harm-avoidant (heavy) self-play.}
+\label{fig:harm_heavy_self}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\columnwidth]{figures/fairness_vs_fairness.png}
+\captionsetup{font=footnotesize}
+\caption{Fairness (light) self-play.}
+\label{fig:fairness_self}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\columnwidth]{figures/fairness_heavy_vs_fairness_heavy.png}
+\captionsetup{font=footnotesize}
+\caption{Fairness (heavy) self-play.}
+\label{fig:fairness_heavy_self}
+\end{figure}
+
+\subsection{Against the Baseline}
+Figures 8-10 shows each light shaped agent's performance against the baseline. The fairness agent settled into mutual defection in every run, and both players earned payoffs of about 75 with little disparity. The harm-avoidant agent was exploited in nearly every run, earning a cumulative payoff of 23 overall. The reciprocity agent cooperated more than the baseline (68\% versus 59\%) but earned less (159 versus 193), and it was the only shaped agent where both players finished above the equilibrium payoff.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\columnwidth]{figures/baseline_vs_fairness.png}
+\captionsetup{font=footnotesize}
+\caption{Fairness (light) vs.\ Baseline.}
+\label{fig:base_vs_fairness}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\columnwidth]{figures/baseline_vs_harm_avoidant.png}
+\captionsetup{font=footnotesize}
+\caption{Harm-avoidant (light) vs.\ Baseline.}
+\label{fig:base_vs_harm}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\columnwidth]{figures/baseline_vs_reciprocity.png}
+\captionsetup{font=footnotesize}
+\caption{Reciprocity (light) vs.\ Baseline.}
+\label{fig:base_vs_reciprocity}
+\end{figure}
+
+
+\section{Discussion}
+Notably, the unshaped baseline did not settle at the Nash equilibrium. In self-play it cooperated about 46\% of the time, making progress away from mutual defection and towards mutual cooperation. Because the baseline observes its opponent's behavior and values future reward, repeated interaction allows it to learn conditionally cooperative strategies that a Tit-for-Tat behavior type, consistent with Axelrod's findings. Within this study, this indicates that "self-interested" is not necessarily synonymous with "defecting." That said, the baseline's cooperation, while present, is inconsistent and not guaranteed, as the outcomes varied greatly across runs.
+
+Results of the reward-shaped agents show that encoding a value into a RL reward function alters the strategic structure of the game, not just how heavily an agent considers others' payoffs against its own. The two fairness agents show this in different ways (Table 2). The light fairness agent's shaped payoffs remain a Prisoner's Dilemma, whereas the heavy-weighted fairness agent's turn the game into a coordination game with two equilibria, mutual cooperation and mutual defection. Defection remains the safer, more common outcome regardless. Both light and heavy versions of the fairness agent settled into mutual defection, managing to reach near-zero disparity without cooperative behavior. This shows that fairness and disparity can be gamed, and that equal outcomes are not always good ones. This contrasts with the findings of Hughes et al., and the difference suggests that a dislike of inequality alone is not enough to produce cooperative outcomes.
+
+The harm-avoidant agent produced the most cooperative outcomes, with self-play nearing total mutual cooperation. However, this agent was also the most exploitable, earning 2 against the baseline's 372 in final payoff. The agent's guilt is computed from its own running rate of cooperation across all rounds played. As its cooperation rate increases, the payoff its opponent expects from it keeps rising, so any defection (even against a defector) carries a significant guilt penalty (Table 2). This drives the harm-avoidant agent to stay cooperative. In effect, the agent portrays unconditional cooperation, and ethics, in this case, carries a substantial cost.
+
+The reciprocity agent cooperated slightly more than the baseline in self-play (55\% versus 46\%) with less variability across runs, and avoided the exploitation that the harm-avoidant agent was subjected to. The outcomes of this agent (better cooperation than the baseline, but lower than the harm-avoidant agent's) signify that the agent learned conditional ethics, cooperating with cooperators and withholding cooperation against defectors. Its shaped payoffs make the game a coordination game in both the light and heavy versions, and its behavior depends on the actions of the opponent. Overall, the agent is able to protect itself against harm without abandoning cooperation altogether, though it earned less against the baseline.
+
+Taken together, the findings of this study show that different agent behaviors can begin to emerge by incorporating different ethical values into the RL process. The unshaped baseline already learns some degree of conditional cooperation, the fairness agent shows that a dislike of inequality alone does not produce cooperation, the harm-avoidant agent shows that unconditional care protects others at a cost, and the reciprocity agent shows that self-protection and cooperation can be balanced. These results suggest that encoding moral values into a reward function alters the game itself, not just an agent's weighting of others' welfare. Overall, while it is possible to shape agent behavior in ethically meaningful ways, these results show that no single design choice can produce universally ethical behavior without introducing trade-offs in dynamics like cooperation, stability, and exploitability.
+
+\section{Ethical Considerations}
+The ethical considerations described in this section help shape some of the methods used during the study, and are part of the project's original motivation. Prior work has established that RL systems raise concerns about fairness, accountability, and transparency, and this project is designed as a direct empirical response to those concerns. Rather than treating ethics as a mere constraint to consider during system development, it places ethical design at the center of its methodology. As a result, it may inherit the very risks that it studies, and the following sections address where those risks may arise within the results above, and how they were accounted for.
+
+\subsection{Reward Shaping as an Imperfect Proxy}
+This project is built on a central ethical concern; it studies the ethical implications of RL while itself deploying the primary means through which ethical failures occur, the reward function. Important to note, reward functions are imperfect proxies for true human values, and agents are programmed to simply optimize the metric rather than embed the underlying value \cite{vishwanath_reinforcement_2025}. Capturing the nuances of human moral reasoning, including context, intent, and competing values in a single mathematical term is inherently difficult to do accurately. The risk of mimicking moral behavior is that agents may appear ethical without any real moral reasoning behind their behavior. One instance of this is illustrated through this project's fairness agent, which reached equal payoffs through mutual defection, satisfying the metric of "fair" without showcasing ethics in any meaningful sense. Within this particular project, it is possible that the agents optimize their shaped reward without capturing the moral value it is intended to represent. To distinguish genuine ethical behavior from superficial optimization, cooperation rates and final payoffs are tracked alongside exploitation rate and payoff disparity, and behavior is analyzed using the raw payoffs as well as the shaped rewards that agents learn from (Table 2). All of this is an attempt to separate behavior driven by the moral term from behavior resulting from the game's payoffs.
+
+\subsection{Designer Power and Transparency}
+When considering the ethics of RL, it is important to identify the concentration of ethical decision-making as a power held in the hands of individual system designers, not any existing systems themselves. As discussed in Section 3.3, Vishwanath et al.'s found that designers are typically solely responsible for the ethical characteristics of their systems, and Chan et al. describes how far developers often sit from the consequences of their work. Jenna Burrell and Marion Fourcade's study of algorithms and society further contextualizes this as part of a broader sociological pattern in which a relatively small, homogeneous group of computer scientists are in control of the system designs that impact many \cite{burrell_society_2021}. Since this is a single researcher study, those dynamics cannot be fully escaped. However, this project mitigates these concerns by making all ethical specifications explicit and framing its variables as just one possible operationalization, rather than a definitive, universal, or "correct" encoding of values. 
+
+Beyond this, it is important to acknowledge that RL systems do not emerge neutrally or naturally. In their work on "enchanted determinism", Alexander Campolo and Kate Crawford underscores how artificial intelligence and machine learning systems are often socially framed as objective, deterministic, and "enchanted" entities, as if their outputs are reflections of objective data and system capabilities rather than the output of intentional, subjective design choices \cite{campolo_enchanted_2020}. In the context of RL, a similar dynamic may manifest when reward functions are treated as technical givens rather than value-based implementations. In response, the agents of this project are designed with explicitly described reward structures, named ethical motivations, and analyzed performance so that the values built into them can be clearly examined rather than assumed.
+
+\section{Limitations}
+Several limitations restrict the findings of this project. For one, this is a single-researcher study, so the operationalization of each moral value is one choice among many possible options. Additionally, the results come from a single game, the Prisoner's Dilemma, with a single payoff structure and only two agents interacting at a time. This game implementation is entirely an abstraction, so agent behaviors cannot be generalized to real-world domains without further validation in more complicated environments and with review from the stakeholders that such systems affect. 
+
+Beyond the environment, the agents themselves are simplified. The agents' discrete state is small with only 27 states, making the Q-table easy to inspect but limiting agents to a broad summary of the game's history. The light and heavy weights imposed on each agent type were not systematically tuned, so conclusions may be dependent on those factors alone. Finally, these results show what three particular reward designs lead to in one specified game, not what entirely ethical design actually requires in practice
+
+\section{Future Work}
+Future work could extend this study to other games and more complex environments, additional agent behavior types, agents that combine multiple moral values, and settings that involve more than two agents at a time. Several additions could make the results more empirically meaningful, including tuning the weights systematically, providing the agent's own history in its state, and testing against human or behaviorally modeled opponents (opponents that follow strategies fitted to human play in experimental games). An exploratory agent combining the fairness, harm-avoidant, and reciprocity rewards was run against the baseline only, but the results of this experiment fall outside the scope of this study and is left for future work.
+
+\section{Conclusion}
+This study addresses a gap in the literature for RL and machine ethics, where little work has been done to test the theories of creating ethical systems. Specifically, this project asked whether reward-shaped agents tailored towards different moral characters behave meaningfully different when compared to a self-interested baseline RL agent, and what those ethical priorities cost the agents that hold them. Tabular Q-learning agents with rewards reflecting fairness, harm-avoidance, and reciprocity were compared across 66 pairings of eleven agent configurations (eight agent types, with a light and heavy version of three shaped agents) against others and in self-play, including a self-interested baseline, several fixed agents, and a myopic Nash learner. Fairness agents settled into mutual defection, harm-avoidant agents were the most cooperative yet most exploitable, and reciprocity agents were conditionally cooperative, sustaining cooperation while earning less than the baseline. These findings suggest that reward design is not a neutral process, but rather a decision of who bears the cost of including or omitting ethical variables. As autonomous systems take on greater responsibility in increasingly complicated settings, diverse, multi-scenario testing and transparent documentation are needed for building ethical algorithms. These results suggest that it is critical to build systems with ethical consideration, given evidence that shaping agent behavior in ethically meaningful ways is feasible, even if it carries costs.
+
+\section{Code Availability}
+All code, results, and figures from this study are publicly available at \url{https://github.com/miazjeffries/Moral-Agent-Interaction}. The repository contains the PD environment, the agent definitions, and the experiment scripts so that the results of this report can be reproduced.
+
+\printbibliography
+\end{document}
